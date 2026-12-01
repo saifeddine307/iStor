@@ -67,11 +67,11 @@ function renderCart(){
     cart.forEach(function(item , index){
         const row = document.createElement("p");
         row.textContent = item.name + "-" + item.price + " DA";
-        const remov  = document.createElement("button");
-        remov.textContent = "Remov";
+        const remove  = document.createElement("button");
+        remove.textContent = "Remove";
         itemsBox.appendChild(row);
-        itemsBox.appendChild(remov);
-        remov.addEventListener("click" , function(){
+        itemsBox.appendChild(remove);
+        remove.addEventListener("click" , function(){
         cart.splice(index, 1);
         document.querySelector(".container").textContent = cart.length ; 
         renderCart();
