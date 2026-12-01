@@ -1,5 +1,5 @@
 let currentCategory = "all";
-const cart = [];
+const cart =JSON.parse( localStorage.getItem("cart") ) || [];
 function modelCartOverlay(card){
         const modalOver = document.createElement("div");
         modalOver.className = "modal-overlay active";
@@ -77,8 +77,11 @@ function renderCart(){
         renderCart();
         })
     });
+    document.querySelector(".container").textContent = cart.length;
+    localStorage.setItem("cart", JSON.stringify(cart));
     document.querySelector("#cart-total").textContent = getTotal() + " DA";
 }
+renderCart();
 function createCard(product){
     const addBtn = document.createElement("button"); 
     addBtn.className = "add-to-cart"; 
