@@ -208,6 +208,7 @@ header h1 {
     flex-direction: column;
     min-height: 420px;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
 }
 
 .product-card:hover {
@@ -363,8 +364,8 @@ header h1 {
     cursor: pointer;
 }
 
-.modal-overlay.active {
-    display: hidden ;
+.modal-overlay.open {
+    display: flex ;
 }
 #modal-img{
     width: 100%; 

@@ -1,8 +1,8 @@
 let currentCategory = "all";
 const cart =JSON.parse( localStorage.getItem("cart") ) || [];
-function modelCartOverlay(card){
+function modelCartOverlay(product){
         const modalOver = document.createElement("div");
-        modalOver.className = "modal-overlay active";
+        modalOver.className = "modal-overlay open";
         const modalBox = document.createElement("div");
         modalBox.className = "modal-box" ;
         const modalClose = document.createElement("button");
@@ -10,16 +10,16 @@ function modelCartOverlay(card){
         modalClose.textContent ="X"
         const modalTitle = document.createElement("h2");
         modalTitle.id ="modal-title";
-        modalTitle.textContent = card.querySelector(".productName").textContent ;
+        modalTitle.textContent = product.name ;
         const modalPrice = document.createElement("p");
         modalPrice.id = "modal-price";
-        modalPrice.textContent = card.querySelector(".productPrice").textContent ;
+        modalPrice.textContent = product.price ;
         const modalInfo = document.createElement("p");
         modalInfo.id = "modal-info";
-        modalInfo.textContent = card.querySelector(".productInfo").textContent ;
+        modalInfo.textContent = product.info ;
         const addTocart = document.createElement("button");
         addTocart.className = "add-to-cart";
-        addTocart.textContent = card.querySelector(".add-to-cart").textContent ;
+        addTocart.textContent = "Add to cart";
         modalBox.appendChild(modalClose);
         modalBox.appendChild(modalTitle);
         modalBox.appendChild(modalPrice);
@@ -92,6 +92,9 @@ function createCard(product){
     renderCart();
     });
     const  backCard = document.createElement("article"); 
+    backCard.addEventListener("click", function(){
+    modelCartOverlay(product);
+    });
     backCard.className = "product-card" ; 
     backCard.dataset.category = product.category;
     const name = document.createElement("h3");
